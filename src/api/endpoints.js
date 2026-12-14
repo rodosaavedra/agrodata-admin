@@ -24,3 +24,9 @@ export const priceRangesApi = {
   update: (id, data) => http(`/admin/price-ranges/${id}`, { method: 'PATCH', body: data }),
   remove: (id) => http(`/admin/price-ranges/${id}`, { method: 'DELETE' }),
 };
+
+export const usersApi = {
+  list: (params, signal) => http('/admin/users', { params, signal }),
+  block: (id, reason) => http(`/admin/users/${id}/block`, { method: 'PATCH', body: { reason } }),
+  unblock: (id) => http(`/admin/users/${id}/unblock`, { method: 'PATCH' }),
+};

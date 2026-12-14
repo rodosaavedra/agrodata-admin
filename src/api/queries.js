@@ -1,10 +1,11 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { lookupsApi, priceRangesApi, productsApi } from './endpoints';
+import { lookupsApi, priceRangesApi, productsApi, usersApi } from './endpoints';
 
 export const keys = {
   products: ['products'],
   lookups: ['lookups'],
   priceRanges: ['price-ranges'],
+  users: ['users'],
 };
 
 export const useLookups = () =>
@@ -66,3 +67,21 @@ function usePriceRangeMutation(mutationFn) {
 export const useCreatePriceRange = () => usePriceRangeMutation((data) => priceRangesApi.create(data));
 export const useUpdatePriceRange = () => usePriceRangeMutation(({ id, data }) => priceRangesApi.update(id, data));
 export const useDeletePriceRange = () => usePriceRangeMutation((id) => priceRangesApi.remove(id));
+
+export const useUsers = (params) =>
+  useQuery({
+    queryKey: [...keys.users, params],
+    queryFn: ({ signal }) => usersApi.list(params, signal),
+    placeholderData: keepPreviousData,
+  });
+
+function useUserMutation(mutationFn) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn,
+    onSuccess: () => qc.invalidateQueries({ queryKey: keys.users }),
+  });
+}
+
+export const useBlockUser = () => useUserMutation(({ id, reason }) => usersApi.block(id, reason));
+export const useUnblockUser = () => useUserMutation((id) => usersApi.unblock(id));

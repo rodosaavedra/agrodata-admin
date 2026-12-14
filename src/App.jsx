@@ -7,6 +7,7 @@ import ComingSoon from '@/pages/ComingSoon';
 import NotFound from '@/pages/NotFound';
 import ProductsPage from '@/pages/products/ProductsPage';
 import PriceRangesPage from '@/pages/price-ranges/PriceRangesPage';
+import UsersPage from '@/pages/users/UsersPage';
 import { ADMIN_ONLY, STAFF } from '@/config/roles';
 import { NAV_GROUPS } from '@/config/nav';
 
@@ -33,7 +34,7 @@ export default function App() {
             <Route path="productos" element={<ProductsPage />} />
             <Route path="rangos-precio" element={<PriceRangesPage />} />
             <Route path="rutas" element={soon('/rutas')} />
-            <Route path="usuarios" element={soon('/usuarios')} />
+            <Route path="usuarios" element={<UsersPage />} />
             <Route path="configuracion" element={soon('/configuracion')} />
           </Route>
 
