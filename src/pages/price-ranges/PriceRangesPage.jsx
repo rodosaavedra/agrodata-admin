@@ -60,7 +60,7 @@ export default function PriceRangesPage() {
 
   const columns = [
     {
-      key: 'product', header: 'Producto',
+      key: 'product', header: 'Categoria',
       cell: (r) => (
         <div>
           <p className="font-medium">{r.product?.name}</p>
@@ -113,7 +113,7 @@ export default function PriceRangesPage() {
 
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <select className="input w-auto" aria-label="Filtrar por producto" value={productId} onChange={resetPage((e) => setProductId(e.target.value))}>
-          <option value="">Todos los productos</option>
+          <option value="">Todas las categorias</option>
           {products.data?.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
         </select>
         <select className="input w-auto" aria-label="Filtrar por departamento" value={departmentId} onChange={resetPage((e) => setDepartmentId(e.target.value))}>

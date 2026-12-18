@@ -1,10 +1,13 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { lookupsApi, priceRangesApi, productsApi } from './endpoints';
+import { lookupsApi, priceRangesApi, productRequestsApi, productsApi, reportsApi, usersApi } from './endpoints';
 
 export const keys = {
   products: ['products'],
   lookups: ['lookups'],
   priceRanges: ['price-ranges'],
+  users: ['users'],
+  productRequests: ['product-requests'],
+  reports: ['reports'],
 };
 
 export const useLookups = () =>
@@ -66,3 +69,59 @@ function usePriceRangeMutation(mutationFn) {
 export const useCreatePriceRange = () => usePriceRangeMutation((data) => priceRangesApi.create(data));
 export const useUpdatePriceRange = () => usePriceRangeMutation(({ id, data }) => priceRangesApi.update(id, data));
 export const useDeletePriceRange = () => usePriceRangeMutation((id) => priceRangesApi.remove(id));
+
+export const useUsers = (params) =>
+  useQuery({
+    queryKey: [...keys.users, params],
+    queryFn: ({ signal }) => usersApi.list(params, signal),
+    placeholderData: keepPreviousData,
+  });
+
+function useUserMutation(mutationFn) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn,
+    onSuccess: () => qc.invalidateQueries({ queryKey: keys.users }),
+  });
+}
+
+export const useBlockUser = () => useUserMutation(({ id, reason }) => usersApi.block(id, reason));
+export const useUnblockUser = () => useUserMutation((id) => usersApi.unblock(id));
+
+export const useProductRequests = (params) =>
+  useQuery({
+    queryKey: [...keys.productRequests, params],
+    queryFn: ({ signal }) => productRequestsApi.list(params, signal),
+    placeholderData: keepPreviousData,
+  });
+
+export const useProductRequestUsers = (id, page) =>
+  useQuery({
+    queryKey: [...keys.productRequests, 'users', id, page],
+    queryFn: ({ signal }) => productRequestsApi.users(id, { page }, signal),
+    enabled: Boolean(id),
+    placeholderData: keepPreviousData,
+  });
+
+export const useChangeRequestStatus = () => {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, estado }) => productRequestsApi.changeStatus(id, estado),
+    onSuccess: () => qc.invalidateQueries({ queryKey: keys.productRequests }),
+  });
+};
+
+export const useReports = (params) =>
+  useQuery({
+    queryKey: [...keys.reports, params],
+    queryFn: ({ signal }) => reportsApi.list(params, signal),
+    placeholderData: keepPreviousData,
+  });
+
+export const useModerateReport = () => {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, ...body }) => reportsApi.moderate(id, body),
+    onSuccess: () => qc.invalidateQueries({ queryKey: keys.reports }),
+  });
+};

@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Pencil, Plus, Search } from 'lucide-react';
 import { useProducts, useToggleProduct } from '@/api/queries';
 import { useDebounce } from '@/lib/useDebounce';
@@ -20,6 +21,19 @@ export default function ProductsPage() {
   const [page, setPage] = useState(1);
   const [editing, setEditing] = useState(undefined); // undefined = cerrado | null = nuevo | objeto = editar
   const [toDisable, setToDisable] = useState(null);
+  const [prefill, setPrefill] = useState('');
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  // Llegada desde «Crear producto» en Solicitudes de productos: abre el formulario con el nombre cargado
+  useEffect(() => {
+    const name = location.state?.newProductName;
+    if (name) {
+      setPrefill(name);
+      setEditing(null);
+      navigate(location.pathname, { replace: true, state: null });
+    }
+  }, [location, navigate]);
 
   const debouncedSearch = useDebounce(search);
   const { data, isLoading, isFetching, error } = useProducts({
@@ -87,11 +101,11 @@ export default function ProductsPage() {
   return (
     <>
       <PageHeader
-        title="Productos"
-        description="Los productos habilitados son los que aparecen en AgroData. Los deshabilitados se ocultan, pero sus reportes se conservan."
+        title="Categorias"
+        description="Los categorias habilitados son los que aparecen en AgroData. Los deshabilitados se ocultan, pero sus reportes se conservan."
         actions={
-          <button type="button" className="btn btn-primary" onClick={() => setEditing(null)}>
-            <Plus className="h-4 w-4" aria-hidden="true" /> Nuevo producto
+          <button type="button" className="btn btn-primary" onClick={() => { setPrefill(''); setEditing(null); }}>
+            <Plus className="h-4 w-4" aria-hidden="true" /> Nueva categoria
           </button>
         }
       />
@@ -121,17 +135,17 @@ export default function ProductsPage() {
         loading={isLoading}
         fetching={isFetching}
         error={error?.message}
-        empty={debouncedSearch || status ? 'No hay productos con ese filtro.' : 'Todavía no hay productos. Crea el primero con «Nuevo producto».'}
+        empty={debouncedSearch || status ? 'No hay categorias con ese filtro.' : 'Todavía no hay categorias. Crea el primero con «Nuevo categoria».'}
         footer={<Pagination meta={data} onPage={setPage} noun="productos" />}
       />
 
       <Modal
         open={editing !== undefined}
         onClose={() => setEditing(undefined)}
-        title={editing ? `Editar ${editing.name}` : 'Nuevo producto'}
+        title={editing ? `Editar ${editing.name}` : 'Nueva categoria'}
         size="lg"
       >
-        <ProductForm product={editing} onDone={() => setEditing(undefined)} onCancel={() => setEditing(undefined)} />
+        <ProductForm product={editing} initialName={prefill} onDone={() => setEditing(undefined)} onCancel={() => setEditing(undefined)} />
       </Modal>
 
       <ConfirmDialog

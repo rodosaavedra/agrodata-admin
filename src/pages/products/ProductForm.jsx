@@ -7,7 +7,7 @@ import { Spinner } from '@/components/Spinner';
 import { useToast } from '@/components/ui/Toast';
 
 /** Crear (product = null) o editar un producto. Los errores 422 del backend se muestran en su campo. */
-export default function ProductForm({ product, onDone, onCancel }) {
+export default function ProductForm({ product, initialName = '', onDone, onCancel }) {
   const isEdit = Boolean(product);
   const toast = useToast();
   const lookups = useLookups();
@@ -15,14 +15,15 @@ export default function ProductForm({ product, onDone, onCancel }) {
   const update = useUpdateProduct();
 
   const [form, setForm] = useState({
-    name: product?.name ?? '',
-    slug: product?.slug ?? '',
+    name: product?.name ?? initialName,
+    slug: product?.slug ?? (initialName ? slugify(initialName) : ''),
     icon: product?.icon ?? '',
     standard_unit_id: product?.standard_unit_id ? String(product.standard_unit_id) : '',
     min_price: product?.min_price ?? '',
     max_price: product?.max_price ?? '',
     sort_order: product?.sort_order ?? 0,
-    is_active: product?.is_active ?? true,
+    // Un producto creado desde una solicitud nace deshabilitado, para cargar antes sus rangos de precio
+    is_active: product?.is_active ?? !initialName,
     unit_ids: product?.units?.map((u) => u.id) ?? [],
   });
   const [slugTouched, setSlugTouched] = useState(isEdit);
@@ -179,7 +180,7 @@ export default function ProductForm({ product, onDone, onCancel }) {
         <button type="button" className="btn btn-ghost" onClick={onCancel} disabled={busy}>Cancelar</button>
         <button type="submit" className="btn btn-primary" disabled={busy}>
           {busy && <Spinner className="h-4 w-4" />}
-          {isEdit ? 'Guardar cambios' : 'Crear producto'}
+          {isEdit ? 'Guardar cambios' : 'Crear categoria'}
         </button>
       </div>
     </form>

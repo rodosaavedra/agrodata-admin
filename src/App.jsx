@@ -7,6 +7,9 @@ import ComingSoon from '@/pages/ComingSoon';
 import NotFound from '@/pages/NotFound';
 import ProductsPage from '@/pages/products/ProductsPage';
 import PriceRangesPage from '@/pages/price-ranges/PriceRangesPage';
+import UsersPage from '@/pages/users/UsersPage';
+import ProductRequestsPage from '@/pages/product-requests/ProductRequestsPage';
+import ReportsPage from '@/pages/reports/ReportsPage';
 import { ADMIN_ONLY, STAFF } from '@/config/roles';
 import { NAV_GROUPS } from '@/config/nav';
 
@@ -23,7 +26,7 @@ export default function App() {
       <Route element={<ProtectedRoute roles={STAFF} />}>
         <Route element={<AdminLayout />}>
           <Route index element={<Dashboard />} />
-          <Route path="reportes" element={soon('/reportes')} />
+          <Route path="reportes" element={<ReportsPage />} />
           <Route path="anomalias" element={soon('/anomalias')} />
           <Route path="verificaciones" element={soon('/verificaciones')} />
           <Route path="auditoria" element={soon('/auditoria')} />
@@ -31,9 +34,10 @@ export default function App() {
           {/* Solo administradores */}
           <Route element={<ProtectedRoute roles={ADMIN_ONLY} />}>
             <Route path="productos" element={<ProductsPage />} />
+            <Route path="solicitudes-productos" element={<ProductRequestsPage />} />
             <Route path="rangos-precio" element={<PriceRangesPage />} />
             <Route path="rutas" element={soon('/rutas')} />
-            <Route path="usuarios" element={soon('/usuarios')} />
+            <Route path="usuarios" element={<UsersPage />} />
             <Route path="configuracion" element={soon('/configuracion')} />
           </Route>
 

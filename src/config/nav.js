@@ -1,6 +1,6 @@
 import {
   LayoutDashboard, ClipboardCheck, AlertTriangle, BadgeCheck, ScrollText,
-  Package, CalendarRange, Route as RouteIcon, Users, SlidersHorizontal,
+  Package, PackagePlus, CalendarRange, Route as RouteIcon, Users, SlidersHorizontal,
 } from 'lucide-react';
 import { STAFF, ADMIN_ONLY } from './roles';
 
@@ -28,8 +28,10 @@ export const NAV_GROUPS = [
   {
     title: 'Catálogo',
     items: [
-      { to: '/productos', label: 'Productos', icon: Package, roles: ADMIN_ONLY,
-        hint: 'Habilitar, deshabilitar y editar los productos visibles.' },
+      { to: '/productos', label: 'Categorias', icon: Package, roles: ADMIN_ONLY,
+        hint: 'Habilitar, deshabilitar y editar los categorias visibles.' },
+      { to: '/solicitudes-productos', label: 'Solicitudes de categorias', icon: PackagePlus, roles: ADMIN_ONLY,
+        hint: 'Categorias que piden los usuarios y cuántos los solicitaron.' },
       { to: '/rangos-precio', label: 'Rangos de precio', icon: CalendarRange, roles: ADMIN_ONLY,
         hint: 'Mínimos y máximos de venta y compra por fechas.' },
       { to: '/rutas', label: 'Rutas', icon: RouteIcon, roles: ADMIN_ONLY,

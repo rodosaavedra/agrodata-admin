@@ -29,3 +29,9 @@ export function findOverlap(ranges, { id, departmentId, from, to }) {
     r.valid_to.slice(0, 10) >= from
   ) ?? null;
 }
+
+/** Fecha y hora local de una marca de tiempo del servidor (UTC). */
+export const formatDateTime = (iso) =>
+  iso
+    ? new Date(iso).toLocaleString('es-BO', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+    : '—';

@@ -127,7 +127,7 @@ export default function PriceRangeForm({ range, initial, onDone, onCancel }) {
         <Field id="product_id" label="Producto" error={errors.product_id}
           hint={product ? `Rango base: ${formatMoney(product.min_price)} – ${formatMoney(product.max_price)} Bs por ${unitName}` : undefined}>
           <select {...ip('product_id')} value={form.product_id} disabled={isEdit || products.isLoading} onChange={(e) => set({ product_id: e.target.value })}>
-            <option value="">Elige un producto</option>
+            <option value="">Elige una categoria</option>
             {products.data?.map((p) => <option key={p.id} value={p.id}>{p.name}{p.is_active ? '' : ' (deshabilitado)'}</option>)}
           </select>
         </Field>
